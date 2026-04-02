@@ -1,75 +1,39 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>bin4e - Map</title>
     <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    
-    <style>
-        body, html {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-        }
-
-        header {
-            height: 20vh;
-            background-color: #41bd47;
-            color: white;
-            display: flex;
-            align-items: center;
-            /* This distributes space between the logo, title, and selector */
-            justify-content: space-between; 
-            padding: 0 20px;
-            box-sizing: border-box;
-        }
-
-        .logo-container {
-            width: 150px; /* Adjust based on your logo size */
-            display: flex;
-            align-items: center;
-        }
-
-        .logo-container img {
-            height: 12vh; /* Scales with the header height */
-            width: auto;
-            border-radius: 8px; /* Optional: rounded corners */
-        }
-
-        header h1 {
-            margin: 0;
-            font-family: sans-serif;
-            font-size: 3rem;
-            flex-grow: 1;
-            text-align: center;
-        }
-
-        .controls {
-            width: 200px; /* Matching the logo width to keep title centered */
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        #map {
-            height: 80vh;
-            width: 100%;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <header>
         <div class="logo-container">
-            <img src="images/logo.png" alt="bin4e Logo">
+            <img src="images/logo2.png" alt="bin4e Logo">
         </div>
 
-        <h1>bin4e</h1>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-btn">Map</a>
+            <a href="terms.html" class="nav-btn">Terms of Use</a>
+            <a href="tutorials.html" class="nav-btn">Tutorials</a>
+            <a href="finance.html" class="nav-btn">Finances</a>
+        </nav>
 
+        <h1>bin4e</h1>
+        
         <div class="controls">
             <select id="roleSelector">
                 <option value="user">User Mode</option>
                 <option value="admin">Admin Mode</option>
             </select>
         </div>
+
+        <style>
+            body { overflow: hidden; }
+        </style>
+        
     </header>
 
     <div id="map"></div>

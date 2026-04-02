@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>bin4e - Finances</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="images/logo2.png" alt="bin4e Logo">
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html" class="nav-btn">Map</a>
+            <a href="terms.html" class="nav-btn">Terms of Use</a>
+            <a href="tutorials.html" class="nav-btn">Tutorials</a>
+            <a href="finance.html" class="nav-btn active">Finances</a>
+        </nav>
+
+        <h1>bin4e</h1>
+
+        <div class="controls">
+            </div>
+    </header>
+
+    <main class="content-container">
+        <div class="finance-card">
+            <h2 class="separator">Financial Ledger</h2>
+            <div id="financeLog" class="log-viewport">
+                </div>
+            <div class="balance-footer">
+                <strong>Current Balance: $<span id="totalBalance">0</span></strong>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { FinanceManager } from './FinanceManager.js';
+
+        // Now that the HTML above exists, we can update it
+        const finance = new FinanceManager();
+        finance.updateUI();
+    </script>
+</body>
+</html>

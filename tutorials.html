@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>bin4e - Tutorials</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-page">
+    <header>
+        <div class="logo-container">
+            <img src="images/logo2.png" alt="bin4e Logo">
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html" class="nav-btn">Map</a>
+            <a href="terms.html" class="nav-btn active">Terms of Use</a>
+            <a href="tutorials.html" class="nav-btn">Tutorials</a>
+            <a href="finance.html" class="nav-btn">Finances</a>
+        </nav>
+
+        <h1>bin4e</h1>
+
+        <div class="controls">
+            <select id="roleSelector">
+                <option value="user">User Mode</option>
+                <option value="admin">Admin Mode</option>
+            </select>
+        </div>
+
+    </header>
+
+    <main class="content-container">
+        <section class="tutorial-box">
+            <h2 class="separator">Video Guides</h2>
+            
+            <div class="video-player-wrapper">
+                <video id="mainPlayer" controls poster="images/tutorial-placeholder.png">
+                    <source src="videos/how-to-report.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <h3 id="videoTitle">1. How to Report Trash</h3>
+            </div>
+
+            <div class="playlist">
+                <button onclick="changeVideo('videos/testvideo.mp4', '1. How to Report Trash')">Basics: Reporting</button>
+                <button onclick="changeVideo('videos/admin-guide.mp4', '2. Admin: Collecting Trash')">Advanced: Admin Mode</button>
+                <button onclick="changeVideo('videos/polygons.mp4', '3. Understanding Territories')">Logic: Polygons</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function changeVideo(src, title) {
+            const player = document.getElementById('mainPlayer');
+            const titleElement = document.getElementById('videoTitle');
+            
+            player.src = src;
+            titleElement.innerText = title;
+            player.play(); // Automatically start the new video
+        }
+    </script>
+</body>
+</html>

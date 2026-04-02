@@ -1,8 +1,9 @@
 
 export class TruckManager {
-    constructor(mapInstance, resourceData) {
+    constructor(mapInstance, resourceData, financeManager) {
         this.map = mapInstance.map;
         this.resData = resourceData;
+        this.finance=financeManager;
     }
 
     animateCollection(startCoords, targetMarker) {
@@ -37,6 +38,9 @@ export class TruckManager {
                     direction = -1; // Change direction to go back
                     isPaused = false;
                     this.map.removeLayer(targetMarker); // Trash is "picked up"
+
+                    const profit = Math.floor(Math.random() * (10 - 5 + 1)) + 5;
+                    this.finance.addEntry(profit, "Trash Collection Profit", "gain");
                 }, 3000);
 
             } 
@@ -47,6 +51,8 @@ export class TruckManager {
                 this.map.removeLayer(movingTruck);
                 this.map.removeLayer(pathLine);
                 this.resData.availableTruckCounter+=1;
+
+                this.finance.addEntry(-10, "Fuel Expense (Ambulance Dispatch)", "loss");
             } 
             
             // --- MOVEMENT LOGIC ---
@@ -55,8 +61,8 @@ export class TruckManager {
                 const lng = hqCoords.lng + (endCoords.lng - hqCoords.lng) * fraction;
                 movingTruck.setLatLng([lat, lng]);
             }
-        }, 20);
 
+        }, 20);
 
     }
 

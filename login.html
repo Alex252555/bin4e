@@ -1,0 +1,47 @@
+<main class="content-container">
+    <div class="auth-card">
+        <div class="profile-icon-large">👤</div>
+        
+        <div class="auth-tabs">
+            <button id="tab-login" class="active">Login</button>
+            <button id="tab-register">Register</button>
+        </div>
+
+        <form id="auth-form">
+            <input type="text" id="username" placeholder="Username" required>
+            <input type="password" id="password" placeholder="Password" required>
+            
+            <div id="role-selection" class="hidden">
+                <label><input type="radio" name="role" value="user" checked> User</label>
+                <label><input type="radio" name="role" value="admin"> Admin</label>
+            </div>
+
+            <button type="submit" id="submit-btn">Sign In</button>
+        </form>
+    </div>
+
+    <script>
+        async function handleAuth(isRegistering) {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.querySelector('input[name="role"]:checked').value;
+
+            const endpoint = isRegistering ? '/register' : '/login';
+
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, role })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                // Save to browser memory so pages remember you
+                localStorage.setItem('currentUser', JSON.stringify(data));
+                window.location.href = 'index.html';
+            } else {
+                alert("Action failed. Check credentials.");
+            }
+        }
+    </script>
+</main>
